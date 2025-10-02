@@ -37,11 +37,11 @@ export function AppSidebarContent() {
             </span>
           </Link>
           <div className="group-data-[collapsible=icon]:hidden">
-            <SidebarTrigger asChild>
-              <Button variant="ghost" size="icon">
+            <Button variant="ghost" size="icon" asChild>
+              <SidebarTrigger>
                 <PanelLeft />
-              </Button>
-            </SidebarTrigger>
+              </SidebarTrigger>
+            </Button>
           </div>
         </div>
       </SidebarHeader>
