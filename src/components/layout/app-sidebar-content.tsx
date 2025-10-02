@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Cpu, Database, Waypoints, BookOpen, Code, PanelLeft } from "lucide-react";
+import { Cpu, Database, Waypoints, BookOpen, Code, PanelLeft, Rabbit } from "lucide-react";
 import {
   SidebarHeader,
   SidebarMenu,
@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 const menuItems = [
   { href: "/dashboard", label: "Event Loop", icon: Cpu },
   { href: "/dashboard/streams", label: "Data Streams", icon: Waypoints },
+  { href: "/dashboard/messaging", label: "Message Queues", icon: Rabbit },
   { href: "/dashboard/api-docs", label: "REST API", icon: Code },
   { href: "/dashboard/database", label: "Database", icon: Database },
   { href: "/dashboard/patterns", label: "Design Patterns", icon: BookOpen },
