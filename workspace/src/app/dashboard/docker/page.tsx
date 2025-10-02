@@ -1,7 +1,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { CodeBlock } from "@/components/shared/CodeBlock";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Package, FileText, Layers, Terminal } from "lucide-react";
+import { Package, FileText, Layers, Terminal, Workflow } from "lucide-react";
 
 const dockerfileContent = `
 # 1. Base Image: Use an official Node.js image.
@@ -87,6 +87,54 @@ docker-compose up -d --build
 docker-compose down
 `;
 
+const cicdPipelineContent = `
+name: CI/CD Pipeline for Node Symphony
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build_and_deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to a container registry (e.g., Docker Hub)
+        uses: docker/login-action@v3
+        with:
+          username: \${{ secrets.DOCKER_USERNAME }}
+          password: \${{ secrets.DOCKER_PASSWORD }}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: true
+          tags: your-docker-username/node-symphony:latest
+          cache-from: type=registry,ref=your-docker-username/node-symphony:buildcache
+          cache-to: type=registry,ref=your-docker-username/node-symphony:buildcache,mode=max
+
+      # Add deployment steps here. For example, SSH into a server and pull the new image.
+      # - name: Deploy to server
+      #   uses: appleboy/ssh-action@master
+      #   with:
+      #     host: \${{ secrets.SSH_HOST }}
+      #     username: \${{ secrets.SSH_USERNAME }}
+      #     key: \${{ secrets.SSH_PRIVATE_KEY }}
+      #     script: |
+      #       docker pull your-docker-username/node-symphony:latest
+      #       docker stop my-app-container || true
+      #       docker rm my-app-container || true
+      #       docker run -d -p 3000:3000 --name my-app-container your-docker-username/node-symphony:latest
+`;
+
 export default function DockerPage() {
     return (
         <div className="container mx-auto py-8">
@@ -165,6 +213,32 @@ export default function DockerPage() {
                             </AlertDescription>
                         </Alert>
                          <CodeBlock lang="bash" code={dockerCommands} />
+                    </CardContent>
+                </Card>
+                
+                <Card>
+                    <CardHeader>
+                        <div className="flex items-center gap-4">
+                            <Workflow className="h-8 w-8 text-primary" />
+                            <CardTitle>CI/CD Pipeline Fundamentals</CardTitle>
+                        </div>
+                        <CardDescription>
+                           Automate your build and deployment process using a CI/CD pipeline.
+                        </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                         <Alert>
+                            <AlertTitle>Continuous Integration & Deployment</AlertTitle>
+                            <AlertDescription>
+                                <ul className="list-disc pl-5 space-y-2">
+                                    <li><strong>Continuous Integration (CI):</strong> The practice of frequently merging code changes from multiple developers into a central repository. After each merge, an automated build and test sequence is run.</li>
+                                    <li><strong>Continuous Deployment (CD):</strong> Automatically deploys every code change that passes the CI stage to a production environment, ensuring that new features and fixes are available to users quickly.</li>
+                                </ul>
+                            </AlertDescription>
+                        </Alert>
+                         <h4 className="font-semibold mb-2 mt-4">Example CI/CD Pipeline (GitHub Actions)</h4>
+                         <p className="text-sm text-muted-foreground mb-2">This workflow, placed in `.github/workflows/ci.yml`, will automatically build and push your Docker image to a container registry whenever you push code to the `main` branch.</p>
+                         <CodeBlock lang="yaml" code={cicdPipelineContent} />
                     </CardContent>
                 </Card>
             </div>
