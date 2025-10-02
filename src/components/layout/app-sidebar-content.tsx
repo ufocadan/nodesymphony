@@ -1,8 +1,9 @@
+
 "use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Cpu, Database, Waypoints, BookOpen, Code, PanelLeft, Rabbit, Share2, Shield, Package, TestTube, Cloud, Webhook, FileJson } from "lucide-react";
+import { Cpu, Database, Waypoints, BookOpen, Code, PanelLeft, Rabbit, Share2, Shield, Package, TestTube, Cloud, Webhook, FileJson, UserCheck } from "lucide-react";
 import {
   SidebarHeader,
   SidebarMenu,
@@ -26,6 +27,7 @@ const menuItems = [
   { href: "/dashboard/database", label: "Database", icon: Database },
   { href: "/dashboard/patterns", label: "Design Patterns", icon: BookOpen },
   { href: "/dashboard/prototyping", label: "Prototyping", icon: FileJson },
+  { href: "/dashboard/professional-skills", label: "Professional Skills", icon: UserCheck },
 ];
 
 export function AppSidebarContent() {
