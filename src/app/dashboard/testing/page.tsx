@@ -63,7 +63,7 @@ export default function TestingPage() {
             <div className="text-center mb-12">
                 <h1 className="text-4xl font-headline font-bold">Testing Test-tube</h1>
                 <p className="mt-4 text-lg text-muted-foreground max-w-3xl mx-auto">
-                    Master the art of testing in Node.js. Explore unit tests, integration tests, and best practices for building reliable and robust applications.
+                    Master the art of testing in Node.js. Explore unit tests, integration tests, and best practices for building reliable applications.
                 </p>
             </div>
 

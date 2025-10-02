@@ -139,7 +139,7 @@ export default function DeploymentPage() {
     return (
         <div className="container mx-auto py-8">
             <div className="text-center mb-12">
-                <h1 className="text-4xl font-headline font-bold">Deployment with Docker & CI/CD</h1>
+                <h1 className="text-4xl font-headline font-bold">Deployment Conductor</h1>
                 <p className="mt-4 text-lg text-muted-foreground max-w-3xl mx-auto">
                     Learn how to package, containerize, and automatically deploy your Node.js application for consistent and reliable delivery.
                 </p>

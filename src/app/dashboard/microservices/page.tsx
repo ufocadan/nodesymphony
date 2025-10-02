@@ -101,8 +101,10 @@ describe('User Signup Flow', () => {
 
     const consumer = new Promise(resolve => {
         channel.consume(queue, (msg) => {
-            eventReceived = JSON.parse(msg.content.toString());
-            resolve();
+            if (msg) {
+              eventReceived = JSON.parse(msg.content.toString());
+              resolve();
+            }
         }, { noAck: true });
     });
 
@@ -130,7 +132,7 @@ export default function MicroservicesPage() {
             <div className="text-center mb-12">
                 <h1 className="text-4xl font-headline font-bold">Microservice Modulator</h1>
                 <p className="mt-4 text-lg text-muted-foreground max-w-3xl mx-auto">
-                    Dive into event-driven microservices architecture. Understand how independent services communicate asynchronously to build resilient and scalable systems.
+                    Dive into event-driven microservices. Understand how independent services communicate asynchronously to build resilient and scalable systems.
                 </p>
             </div>
 
