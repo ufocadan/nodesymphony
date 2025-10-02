@@ -1,6 +1,11 @@
+
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { CodeBlock } from "@/components/shared/CodeBlock";
 import { Badge } from "@/components/ui/badge";
+import { TaskList } from "./_components/TaskList";
+import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
+import { Terminal } from "lucide-react";
+
 
 export default function ApiDocsPage() {
     return (
@@ -8,9 +13,28 @@ export default function ApiDocsPage() {
             <div className="text-center mb-12">
                 <h1 className="text-4xl font-headline font-bold">REST API Conductor</h1>
                 <p className="mt-4 text-lg text-muted-foreground max-w-3xl mx-auto">
-                    A guide to the basic RESTful API for managing tasks. Built with Next.js App Router Route Handlers.
+                    A guide to the basic RESTful API for managing tasks, built with Next.js Route Handlers. Below is a live demonstration interacting with the API.
                 </p>
             </div>
+            
+            <Card className="mb-8">
+                <CardHeader>
+                    <CardTitle>Live API Demonstration</CardTitle>
+                    <CardDescription>This component is actively making requests to your `/api/tasks` endpoints.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <TaskList />
+                </CardContent>
+            </Card>
+
+            <Alert className="mb-8">
+                <Terminal className="h-4 w-4" />
+                <AlertTitle>Testing & Debugging This API</AlertTitle>
+                <AlertDescription>
+                    <p>To see the API requests in action, open your browser's developer tools (usually by pressing F12) and go to the "Network" tab. As you add, complete, or delete tasks in the demo above, you will see the corresponding `GET`, `POST`, `PUT`, and `DELETE` requests being made to the `/api/tasks` endpoint.</p>
+                </AlertDescription>
+            </Alert>
+
 
             <div className="space-y-8">
                 <ApiEndpoint
