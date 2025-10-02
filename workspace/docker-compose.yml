@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  # Define the web service for our Next.js app
+  web:
+    # Build the image from the Dockerfile in the current directory
+    build: .
+    # Name the container for easier identification
+    container_name: node_symphony_web
+    # Map port 3000 on the host to port 3000 in the container
+    ports:
+      - "3000:3000"
+    # Mount the source code directory into the container for development
+    # Changes on the host will be reflected in the container without a rebuild.
+    # Note: For production, you wouldn't typically mount the source code.
+    volumes:
+      - .:/app
+      # Exclude node_modules to use the ones installed inside the container
+      - /app/node_modules
+      # Exclude the .next build folder for the same reason
+      - /app/.next
+    # Set environment variables if needed
+    # environment:
+    #   - NODE_ENV=development
+    #   - DATABASE_URL=...
+    # Restart policy
+    restart: unless-stopped
