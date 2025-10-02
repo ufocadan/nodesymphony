@@ -1,7 +1,9 @@
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { CodeBlock } from "@/components/shared/CodeBlock";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Server, FunctionSquare, Database, Cloud } from "lucide-react";
+import { Server, FunctionSquare, Database, Cloud, Activity } from "lucide-react";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 const lambdaCode = `// index.mjs - An AWS Lambda function
 export const handler = async (event) => {
@@ -68,6 +70,18 @@ async function uploadFile(bucketName, filePath, destFileName) {
   console.log(\`\${filePath} uploaded to \${bucketName}.\`);
 }
 `;
+
+const structuredLoggingCode = `{
+    "severity": "INFO",
+    "message": "User signed up successfully",
+    "timestamp": "2024-05-21T10:00:00Z",
+    "service": "user-service",
+    "correlationId": "xyz-123-abc",
+    "data": {
+        "userId": "u123",
+        "email": "user@example.com"
+    }
+}`;
 
 
 export default function CloudPage() {
@@ -170,6 +184,35 @@ export default function CloudPage() {
                                 </div>
                             </TabsContent>
                         </Tabs>
+                    </CardContent>
+                </Card>
+
+                <Card>
+                    <CardHeader>
+                         <div className="flex items-center gap-4">
+                            <Activity className="h-8 w-8 text-primary" />
+                            <CardTitle>Logging & Monitoring</CardTitle>
+                        </div>
+                        <CardDescription>Gaining visibility into your cloud applications and infrastructure.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <div className="grid md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <h3 className="font-semibold mb-2">AWS CloudWatch</h3>
+                                <p className="text-muted-foreground">A monitoring and observability service from AWS that provides data and actionable insights to monitor your applications, respond to system-wide performance changes, optimize resource utilization, and get a unified view of operational health. It collects monitoring and operational data in the form of logs, metrics, and events.</p>
+                            </div>
+                            <div>
+                                <h3 className="font-semibold mb-2">Google Cloud's Operations Suite</h3>
+                                <p className="text-muted-foreground">Formerly Stackdriver, this suite includes Cloud Logging, Cloud Monitoring, and Cloud Trace. It provides integrated logging, metrics, and application performance management to give you insight into your application's health, performance, and availability.</p>
+                            </div>
+                        </div>
+                         <Alert>
+                            <AlertTitle>The Power of Structured Logging</AlertTitle>
+                            <AlertDescription>
+                               <p className="mb-4">Instead of logging plain text strings, use a structured format like JSON. This makes your logs machine-readable, allowing you to easily search, filter, and analyze them in services like CloudWatch Logs Insights or Google Cloud Logging. It's the key to effective debugging and monitoring in a distributed system.</p>
+                               <CodeBlock lang="json" code={structuredLoggingCode} />
+                            </AlertDescription>
+                        </Alert>
                     </CardContent>
                 </Card>
 
