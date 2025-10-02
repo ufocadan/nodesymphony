@@ -1,3 +1,34 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-background",
+      "description": "Abstract network of nodes and connections, representing the asynchronous nature of Node.js.",
+      "imageUrl": "https://images.unsplash.com/photo-1644088379091-d574269d422f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxuZXR3b3JrJTIwYWJzdHJhY3R8ZW58MHx8fHwxNzU5MzA4OTg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "network abstract"
+    },
+    {
+      "id": "event-loop-viz",
+      "description": "A diagram representing the event loop.",
+      "imageUrl": "https://images.unsplash.com/photo-1738737271801-d404a575d870?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxkaWFncmFtJTIwY2hhcnR8ZW58MHx8fHwxNzU5NDAxNDEzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "diagram chart"
+    },
+    {
+      "id": "data-stream-viz",
+      "description": "Data flowing through a pipe.",
+      "imageUrl": "https://images.unsplash.com/photo-1571776720648-c16a5d65f1df?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8d2F0ZXIlMjBmbG93fGVufDB8fHx8MTc1OTQwMTQxNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "water flow"
+    },
+    {
+      "id": "api-viz",
+      "description": "Server and client icons with arrows between them.",
+      "imageUrl": "https://images.unsplash.com/photo-1694375073673-fc3f0b706d8c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzZXJ2ZXIlMjBjbGllbnR8ZW58MHx8fHwxNzU5NDAxNDEzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "server client"
+    },
+    {
+      "id": "db-viz",
+      "description": "Database cylinder icon.",
+      "imageUrl": "https://images.unsplash.com/photo-1712007600937-3814b7f6822e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxkYXRhYmFzZSUyMGN5bGluZGVyfGVufDB8fHx8MTc1OTQwMTQxM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "database cylinder"
+    }
+  ]
 }
