@@ -269,9 +269,9 @@ export default function MicroservicesPage() {
                                     </ul>
                                 </AlertDescription>
                             </Alert>
-                        </div>
-                    </CardContent>
-                </Card>
+                        </CardContent>
+                    </Card>
+                </div>
             </div>
         </div>
     );
