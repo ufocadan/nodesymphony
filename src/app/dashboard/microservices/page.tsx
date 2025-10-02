@@ -1,7 +1,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { CodeBlock } from "@/components/shared/CodeBlock";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Network, FileJson, TestTube, BookText } from "lucide-react";
+import { Network, FileJson, TestTube, BookText, GitCompare, MessageSquare, Scaling } from "lucide-react";
 
 const userServiceCode = `// services/user-service/index.js
 const express = require('express');
@@ -152,6 +152,61 @@ export default function MicroservicesPage() {
                         </ul>
                     </CardContent>
                 </Card>
+                
+                 <Card>
+                    <CardHeader>
+                        <div className="flex items-center gap-4">
+                             <Scaling className="h-8 w-8 text-primary" />
+                            <CardTitle>High-Level Design & Scalability</CardTitle>
+                        </div>
+                        <CardDescription>
+                            Architectural choices that enable systems to grow and handle increased load.
+                        </CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-6">
+                        <div>
+                            <h3 className="font-semibold flex items-center gap-2 mb-2"><GitCompare className="h-5 w-5" />Monolith vs. Microservices</h3>
+                            <div className="grid md:grid-cols-2 gap-4 text-sm">
+                                <div className="bg-muted/50 p-4 rounded-lg">
+                                    <h4 className="font-bold">Monolith</h4>
+                                    <ul className="list-disc pl-5 mt-2 space-y-1 text-muted-foreground">
+                                        <li>Single, unified codebase and deployment unit.</li>
+                                        <li>Simpler to develop and test initially.</li>
+                                        <li>Scaling requires scaling the entire application.</li>
+                                        <li>Can become complex and slow down development over time.</li>
+                                    </ul>
+                                </div>
+                                 <div className="bg-muted/50 p-4 rounded-lg">
+                                    <h4 className="font-bold">Microservices</h4>
+                                    <ul className="list-disc pl-5 mt-2 space-y-1 text-muted-foreground">
+                                        <li>Application is split into small, independent services.</li>
+                                        <li>Enables independent scaling of components based on load.</li>
+                                        <li>Fault isolation: failure in one service doesn't take down the whole system.</li>
+                                        <li>Increases operational complexity (deployment, monitoring, networking).</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                         <div>
+                            <h3 className="font-semibold flex items-center gap-2 mb-2"><MessageSquare className="h-5 w-5" />Communication Patterns</h3>
+                             <p className="text-sm text-muted-foreground mb-4">How services talk to each other is a critical design decision.</p>
+                             <ul className="list-disc pl-5 space-y-2 text-muted-foreground">
+                                <li><strong>Asynchronous (Event-Driven):</strong> Services communicate via a message broker. The producer sends an event and doesn't wait for a response. This is the model shown in the code examples below.
+                                    <ul className="list-disc pl-6 mt-1">
+                                        <li className="text-green-600"><strong>Pros:</strong> High scalability, resilience, loose coupling.</li>
+                                        <li className="text-red-600"><strong>Cons:</strong> Complex data consistency (eventual consistency), harder to trace requests.</li>
+                                    </ul>
+                                </li>
+                                 <li><strong>Synchronous (Request/Response):</strong> Services make direct calls to each other (e.g., via HTTP/gRPC), often through an API Gateway, and wait for a response.
+                                     <ul className="list-disc pl-6 mt-1">
+                                        <li className="text-green-600"><strong>Pros:</strong> Simpler to reason about, immediate feedback.</li>
+                                        <li className="text-red-600"><strong>Cons:</strong> Tightly coupled services, risk of cascading failures (one service down can affect others).</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </CardContent>
+                </Card>
 
                 <Card>
                     <CardHeader>
@@ -214,9 +269,9 @@ export default function MicroservicesPage() {
                                     </ul>
                                 </AlertDescription>
                             </Alert>
-                        </CardContent>
-                    </Card>
-                </div>
+                        </div>
+                    </CardContent>
+                </Card>
             </div>
         </div>
     );
