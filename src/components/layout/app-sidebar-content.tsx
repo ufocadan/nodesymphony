@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Cpu, Database, Waypoints, BookOpen, Code, PanelLeft, Rabbit, Share2, Shield, Package, TestTube, Cloud } from "lucide-react";
+import { Cpu, Database, Waypoints, BookOpen, Code, PanelLeft, Rabbit, Share2, Shield, Package, TestTube, Cloud, Webhook } from "lucide-react";
 import {
   SidebarHeader,
   SidebarMenu,
@@ -21,6 +21,7 @@ const menuItems = [
   { href: "/dashboard/deployment", label: "Deployment", icon: Package },
   { href: "/dashboard/testing", label: "Testing", icon: TestTube },
   { href: "/dashboard/cloud", label: "Cloud Services", icon: Cloud },
+  { href: "/dashboard/integrations", label: "API Integrations", icon: Webhook },
   { href: "/dashboard/api-docs", label: "REST API", icon: Code },
   { href: "/dashboard/database", label: "Database", icon: Database },
   { href: "/dashboard/patterns", label: "Design Patterns", icon: BookOpen },
