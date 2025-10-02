@@ -207,14 +207,7 @@ export default function MicroservicesPage() {
                                         <li><strong>Use JSON:</strong> Log in a structured format like JSON. It's machine-readable and easy to query in tools like Elasticsearch or Splunk.</li>
                                         <li><strong>Correlation ID:</strong> Generate a unique ID at the start of a request (e.g., in the API gateway). Pass this ID in all subsequent events and log it in every service. This lets you trace a single request across the entire system.</li>
                                         <li><strong>Example Log Entry:</strong>
-                                            <CodeBlock lang="json" code={\`{
-  "timestamp": "2024-01-01T12:00:01Z",
-  "level": "info",
-  "service": "Email-Service",
-  "correlationId": "abc-123",
-  "message": "Received 'user.signed_up' event",
-  "event": { "userId": 42, "email": "test@example.com" }
-}\`} />
+                                            <CodeBlock lang="json" code={`{\n  "timestamp": "2024-01-01T12:00:01Z",\n  "level": "info",\n  "service": "Email-Service",\n  "correlationId": "abc-123",\n  "message": "Received 'user.signed_up' event",\n  "event": { "userId": 42, "email": "test@example.com" }\n}`} />
                                         </li>
                                     </ul>
                                 </AlertDescription>
