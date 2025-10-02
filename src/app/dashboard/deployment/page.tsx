@@ -1,7 +1,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { CodeBlock } from "@/components/shared/CodeBlock";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Package, FileText, Layers, Terminal, Workflow } from "lucide-react";
+import { Package, FileText, Layers, Terminal, Workflow, CloudUpload } from "lucide-react";
 
 const dockerfileContent = `
 # 1. Base Image: Use an official Node.js image.
@@ -135,6 +135,53 @@ jobs:
       #       docker run -d -p 3000:3000 --name my-app-container your-docker-username/node-symphony:latest
 `;
 
+const herokuDeployCommands = `
+# 1. Install the Heroku CLI on your machine
+# Follow instructions at https://devcenter.heroku.com/articles/heroku-cli
+
+# 2. Login to your Heroku account
+heroku login
+
+# 3. Create a new Heroku app
+heroku create your-app-name
+
+# 4. Add your code to a Git repository if you haven't already
+git init
+git add .
+git commit -m "Initial commit"
+
+# 5. Add the Heroku remote to your repository
+heroku git:remote -a your-app-name
+
+# 6. Deploy your application
+git push heroku main
+`;
+
+const gcpCloudRunDeployCommands = `
+# 1. Install the Google Cloud CLI (gcloud)
+# Follow instructions at https://cloud.google.com/sdk/docs/install
+
+# 2. Authenticate and configure the CLI
+gcloud auth login
+gcloud config set project YOUR_PROJECT_ID
+
+# 3. Enable necessary APIs
+gcloud services enable run.googleapis.com
+gcloud services enable containerregistry.googleapis.com
+gcloud services enable cloudbuild.googleapis.com
+
+# 4. Build and push your container image using Cloud Build
+# This command uses your Dockerfile to build and push the image.
+gcloud builds submit --tag gcr.io/YOUR_PROJECT_ID/node-symphony
+
+# 5. Deploy the image to Cloud Run
+gcloud run deploy node-symphony-service \\
+  --image gcr.io/YOUR_PROJECT_ID/node-symphony \\
+  --platform managed \\
+  --region us-central1 \\
+  --allow-unauthenticated
+`;
+
 export default function DeploymentPage() {
     return (
         <div className="container mx-auto py-8">
@@ -239,6 +286,37 @@ export default function DeploymentPage() {
                          <h4 className="font-semibold mb-2 mt-4">Example CI/CD Pipeline (GitHub Actions)</h4>
                          <p className="text-sm text-muted-foreground mb-2">This workflow, placed in `.github/workflows/ci.yml`, will automatically build and push your Docker image to a container registry whenever you push code to the `main` branch.</p>
                          <CodeBlock lang="yaml" code={cicdPipelineContent} />
+                    </CardContent>
+                </Card>
+
+                <Card>
+                    <CardHeader>
+                        <div className="flex items-center gap-4">
+                            <CloudUpload className="h-8 w-8 text-primary" />
+                            <CardTitle>Deploying to the Cloud</CardTitle>
+                        </div>
+                        <CardDescription>
+                           Take your containerized application live with popular cloud platforms.
+                        </CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-6">
+                        <div>
+                            <h3 className="font-semibold text-lg">Platform as a Service (PaaS) vs. Containers as a Service (CaaS)</h3>
+                            <ul className="list-disc pl-5 mt-2 space-y-1 text-sm text-muted-foreground">
+                                <li><strong>Heroku (PaaS):</strong> Abstracts away servers and infrastructure. You provide the code, and the platform handles the rest. It's great for simplicity and speed. Heroku uses "buildpacks" to automatically detect and build your Node.js application.</li>
+                                <li><strong>Google Cloud Run (CaaS):</strong> A fully managed platform for running stateless containers. It's built on top of Kubernetes but abstracts away the complexity. You provide a container image, and it handles scaling, including scaling down to zero.</li>
+                            </ul>
+                        </div>
+                        <div className="space-y-4">
+                            <h4 className="font-semibold">Deploying with Heroku</h4>
+                            <p className="text-sm text-muted-foreground">Heroku's Git-based deployment is one of the simplest ways to get an application running.</p>
+                            <CodeBlock lang="bash" code={herokuDeployCommands} />
+                        </div>
+                         <div className="space-y-4">
+                            <h4 className="font-semibold">Deploying with Google Cloud Run (from Container)</h4>
+                             <p className="text-sm text-muted-foreground">This approach leverages the Docker container we defined earlier, providing a highly scalable and portable deployment.</p>
+                            <CodeBlock lang="bash" code={gcpCloudRunDeployCommands} />
+                        </div>
                     </CardContent>
                 </Card>
             </div>
